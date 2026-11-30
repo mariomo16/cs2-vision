@@ -1,18 +1,24 @@
-const ALLOWED_ORIGINS = [
-  "chrome-extension://clploogmlpocoolonhlogblopobiccgb",
-  "chrome-extension://ohddcicdpiejdomaaejojmemaahahgod",
-];
+const ALLOWED_ORIGIN = "chrome-extension://clploogmlpocoolonhlogblopobiccgb";
 
 export function applyCors(req, res) {
   const origin = req.headers.origin;
+  const site = req.headers["sec-fetch-site"];
+  const mode = req.headers["sec-fetch-mode"];
+  const dest = req.headers["sec-fetch-dest"];
 
-  if (!origin || !ALLOWED_ORIGINS.includes(origin)) {
+  const originOk = origin && ALLOWED_ORIGIN.includes(origin);
+  const extensionFetchOk =
+    !origin && site === "none" && mode === "cors" && dest === "empty";
+
+  if (!originOk && !extensionFetchOk) {
     res.status(403).json({ error: "Forbidden" });
     return true;
   }
 
-  res.setHeader("Access-Control-Allow-Origin", origin);
-  res.setHeader("Vary", "Origin");
+  if (originOk) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+  }
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
