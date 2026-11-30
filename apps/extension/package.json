@@ -1,7 +1,7 @@
 {
   "name": "cs2-vision-extension",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "View CSStats, FACEIT and Leetify data, plus Steam account information.",
   "type": "module",
   "scripts": {
