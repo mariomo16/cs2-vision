@@ -1,6 +1,6 @@
 const ALLOWED_ORIGINS = [
   "chrome-extension://clploogmlpocoolonhlogblopobiccgb",
-  "chrome-extension://pminbigcapnnglbbajjfibgpjkkdjfpo",
+  "chrome-extension://ohddcicdpiejdomaaejojmemaahahgod",
 ];
 
 export function applyCors(req, res) {
